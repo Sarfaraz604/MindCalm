@@ -1,7 +1,3 @@
-/**
- * User Model
- * Handles authentication and profile data
- */
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
@@ -19,7 +15,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Password is required'],
       minlength: [8, 'Password must be at least 8 characters'],
-      select: false, // Never include in queries by default
+      select: false,
     },
     name: {
       type: String,
@@ -27,7 +23,6 @@ const userSchema = new mongoose.Schema(
       trim: true,
       maxlength: [100, 'Name cannot exceed 100 characters'],
     },
-    // Soft delete / account status
     isActive: {
       type: Boolean,
       default: true,
@@ -44,14 +39,8 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-// -----------------------------------------
-// Indexes for query performance
-// -----------------------------------------
 userSchema.index({ isActive: 1 });
 
-// -----------------------------------------
-// Pre-save: hash password before creation/update
-// -----------------------------------------
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
 
@@ -60,22 +49,11 @@ userSchema.pre('save', async function (next) {
   next();
 });
 
-// -----------------------------------------
-// Instance methods
-// -----------------------------------------
 
-/**
- * Compare plain password with hashed password
- * @param {string} candidatePassword - Plain text password from request
- * @returns {Promise<boolean>}
- */
 userSchema.methods.comparePassword = async function (candidatePassword) {
   return bcrypt.compare(candidatePassword, this.password);
 };
 
-/**
- * Strip sensitive fields when sending user to client
- */
 userSchema.methods.toPublicJSON = function () {
   return {
     id: this._id,

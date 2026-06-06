@@ -9,7 +9,6 @@ AI-powered mental wellness platform. MERN stack with Passport/session auth, mood
 ```bash
 cd backend
 cp .env.example .env
-# Edit .env: MONGODB_URI, SESSION_SECRET, OPENAI_API_KEY
 npm install
 npm run dev
 ```

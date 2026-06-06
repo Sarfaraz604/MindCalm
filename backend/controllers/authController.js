@@ -22,10 +22,6 @@ const establishSession = (req, user) => new Promise((resolve, reject) => {
   });
 });
 
-/**
- * @route   POST /api/v1/auth/signup
- * @body    { email, password, name }
- */
 const signup = asyncHandler(async (req, res) => {
   const { email, password, name } = req.body;
 
@@ -45,10 +41,6 @@ const signup = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * @route   POST /api/v1/auth/login
- * @body    { email, password }
- */
 const login = (req, res, next) => {
   passport.authenticate('local', async (error, user, info) => {
     if (error) {
@@ -75,9 +67,6 @@ const login = (req, res, next) => {
   })(req, res, next);
 };
 
-/**
- * @route   POST /api/v1/auth/logout
- */
 const logout = (req, res, next) => {
   req.logout((logoutError) => {
     if (logoutError) {
@@ -100,9 +89,6 @@ const logout = (req, res, next) => {
   });
 };
 
-/**
- * @route   GET /api/v1/auth/me
- */
 const getMe = asyncHandler(async (req, res) => {
   res.json({
     status: 'success',

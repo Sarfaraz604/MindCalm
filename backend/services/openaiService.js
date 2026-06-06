@@ -1,11 +1,7 @@
-/**
- * OpenAI service - mental health companion chatbot
- * Uses GPT with a focused system prompt for supportive, safe responses
- */
+
 const OpenAI = require('openai');
 const ApiError = require('../utils/ApiError');
 
-// Safety-focused system prompt for mental wellness context
 const SYSTEM_PROMPT = `You are MindEase, a compassionate and supportive AI mental wellness companion. Your role is to:
 - Listen actively and validate the user's feelings
 - Offer gentle encouragement and evidence-based coping strategies
@@ -27,11 +23,7 @@ const getClient = () => {
   return openaiClient;
 };
 
-/**
- * Generate chatbot response
- * @param {Array<{role: string, content: string}>} messages - Conversation history
- * @returns {Promise<{content: string, usage?: object}>}
- */
+
 const chat = async (messages) => {
   const client = getClient();
 

@@ -1,6 +1,3 @@
-/**
- * Chat request validation
- */
 const { body, param, query, validationResult } = require('express-validator');
 
 const sendMessageRules = [

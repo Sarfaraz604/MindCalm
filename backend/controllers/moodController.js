@@ -1,6 +1,3 @@
-/**
- * Mood controller - CRUD + analytics
- */
 const MoodEntry = require('../models/MoodEntry');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
@@ -97,11 +94,6 @@ const buildWeeklySummary = (entries, endDate) => {
   };
 };
 
-/**
- * @route   POST /api/v1/mood
- * @body    { date?, mood, notes?, energyLevel?, activities? }
- * @desc    Create mood entry for a day. Date defaults to today.
- */
 const createMood = asyncHandler(async (req, res) => {
   const { date, mood, notes, energyLevel, activities, sleepHours } = req.body;
   const entryDate = date ? new Date(date) : new Date();
@@ -132,11 +124,6 @@ const createMood = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * @route   GET /api/v1/mood
- * @query   startDate, endDate, page, limit
- * @desc    List mood entries for user with optional date range
- */
 const listMoods = asyncHandler(async (req, res) => {
   const { startDate, endDate, page = 1, limit = 30 } = req.query;
 
@@ -173,11 +160,6 @@ const listMoods = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * @route   GET /api/v1/mood/analytics
- * @query   startDate, endDate (default: last 30 days)
- * @desc    Mood distribution and trends for charts
- */
 const getAnalytics = asyncHandler(async (req, res) => {
   const { startDate, endDate } = req.query;
 
@@ -196,14 +178,12 @@ const getAnalytics = asyncHandler(async (req, res) => {
     .sort({ date: 1 })
     .lean();
 
-  // Distribution: count by mood
   const distribution = await MoodEntry.aggregate([
     { $match: matchStage },
     { $group: { _id: '$mood', count: { $sum: 1 } } },
     { $sort: { _id: 1 } },
   ]);
 
-  // Daily trend: entries per day for line chart
   const dailyTrend = await MoodEntry.aggregate([
     { $match: matchStage },
     {
@@ -217,7 +197,6 @@ const getAnalytics = asyncHandler(async (req, res) => {
     { $sort: { _id: 1 } },
   ]);
 
-  // Average mood score (1-5) for period
   const distMap = Object.fromEntries(distribution.map((d) => [d._id, d.count]));
   let sum = 0;
   let totalEntries = 0;
@@ -253,9 +232,6 @@ const getAnalytics = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * @route   GET /api/v1/mood/:id
- */
 const getMoodById = asyncHandler(async (req, res) => {
   const entry = await MoodEntry.findOne({
     _id: req.params.id,
@@ -272,10 +248,6 @@ const getMoodById = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * @route   PATCH /api/v1/mood/:id
- * @body    { mood?, notes?, energyLevel?, activities? }
- */
 const updateMood = asyncHandler(async (req, res) => {
   const { mood, notes, energyLevel, activities, sleepHours } = req.body;
 
@@ -302,9 +274,6 @@ const updateMood = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * @route   DELETE /api/v1/mood/:id
- */
 const deleteMood = asyncHandler(async (req, res) => {
   const result = await MoodEntry.findOneAndDelete({
     _id: req.params.id,

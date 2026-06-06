@@ -104,13 +104,11 @@ export function Breathe() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-8 rounded-3xl border border-white/40 bg-white/85 p-5 shadow-2xl backdrop-blur-md sm:p-8">
-      {/* Header */}
       <div>
         <h1 className="font-display text-2xl font-bold text-slate-800">Guided Breathing</h1>
         <p className="text-slate-600 mt-1">Breathe with the heart. Let go of tension.</p>
       </div>
 
-      {/* Technique selector */}
       <div className="flex flex-wrap gap-2">
         {TECHNIQUES.map((t) => (
           <button
@@ -129,7 +127,6 @@ export function Breathe() {
 
       <p className="text-sm text-slate-500 -mt-4">{technique.description}</p>
 
-      {/* Breathing heart */}
       <div className="flex flex-col items-center gap-6 py-6">
         <div
           className="relative flex items-center justify-center transition-all"
@@ -164,7 +161,6 @@ export function Breathe() {
             />
           </svg>
 
-          {/* Center content */}
           <div className="relative z-10 -mt-1 text-center select-none">
             {running ? (
               <>
@@ -186,7 +182,6 @@ export function Breathe() {
 
       </div>
 
-      {/* Controls */}
       <div className="flex items-center gap-4 justify-center">
         {!running ? (
           <button
@@ -205,7 +200,6 @@ export function Breathe() {
         )}
       </div>
 
-      {/* Session stats */}
       {(sessionSeconds > 0 || phaseState.cycles > 0) && (
         <div className="bg-white rounded-xl border border-slate-200 p-4 flex gap-6 justify-center text-center">
           <div>
@@ -220,7 +214,6 @@ export function Breathe() {
         </div>
       )}
 
-      {/* Phase legend */}
       <div className="bg-white rounded-xl border border-slate-200 p-4">
         <p className="text-sm font-semibold text-slate-700 mb-3">{technique.label} pattern</p>
         <div className="flex flex-wrap gap-3">

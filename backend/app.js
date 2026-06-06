@@ -1,7 +1,3 @@
-/**
- * Express application setup
- * Middleware stack, routes, error handling
- */
 const express = require('express');
 const cors = require('cors');
 const session = require('express-session');
@@ -29,9 +25,6 @@ if (isProduction) {
   app.set('trust proxy', 1);
 }
 
-// -----------------------------------------
-// Security & parsing middleware
-// -----------------------------------------
 app.use(cors({
   origin: allowedOrigins,
   credentials: true,
@@ -54,35 +47,22 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
-// -----------------------------------------
-// Logging
-// -----------------------------------------
 if (process.env.NODE_ENV !== 'test') {
   app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 }
 
-// -----------------------------------------
-// Health check (no auth required)
-// -----------------------------------------
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// -----------------------------------------
-// API routes
-// -----------------------------------------
 app.use(`${apiPrefix}/auth`, authRoutes);
 app.use(`${apiPrefix}/mood`, moodRoutes);
 app.use(`${apiPrefix}/chat`, chatRoutes);
 
-// 404 handler
 app.use('*', (req, res, next) => {
   res.status(404).json({ status: 'error', message: 'Route not found' });
 });
 
-// -----------------------------------------
-// Global error handler (must be last)
-// -----------------------------------------
 app.use(errorHandler);
 app.locals.sessionCookieName = sessionName;
 app.locals.sessionStore = sessionStore;

@@ -1,7 +1,3 @@
-/**
- * Export mood entries to a downloadable CSV file.
- * @param {Array} entries - Array of mood entry objects
- */
 export function exportMoodCsv(entries) {
   const MOOD_LABELS = {
     very_low: 'Very Low',
@@ -23,7 +19,6 @@ export function exportMoodCsv(entries) {
     const energy = entry.energyLevel ?? '';
     const sleep = entry.sleepHours ?? '';
     const activities = (entry.activities || []).join('; ');
-    // Escape double quotes inside notes
     const notes = `"${(entry.notes || '').replace(/"/g, '""')}"`;
     return [date, mood, energy, sleep, `"${activities}"`, notes].join(',');
   });

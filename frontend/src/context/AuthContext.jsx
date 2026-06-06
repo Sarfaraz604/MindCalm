@@ -1,11 +1,6 @@
-/* eslint-disable react-refresh/only-export-components */
-/**
- * Auth context - user state, login, signup, logout
- */
-import { createContext, useContext, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { authApi, registerUnauthorizedHandler } from '../lib/api';
-
-const AuthContext = createContext(null);
+import { AuthContext } from './auth';
 
 const isAuthScreen = () => ['/login', '/signup'].includes(window.location.pathname);
 
@@ -55,21 +50,11 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    try {
-      await authApi.logout();
-    } catch {
-      // Ignore logout errors so local auth state still resets.
-    }
+    await authApi.logout().catch(() => undefined);
     setUser(null);
   };
 
   const value = { user, loading, login, signup, logout, refetchUser: loadUser };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
-  return ctx;
 }

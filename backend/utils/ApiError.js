@@ -1,7 +1,3 @@
-/**
- * Custom API Error class for consistent error responses
- * Extends Error with statusCode and isOperational flag
- */
 class ApiError extends Error {
   constructor(statusCode, message, isOperational = true) {
     super(message);

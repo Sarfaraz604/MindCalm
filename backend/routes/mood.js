@@ -1,6 +1,3 @@
-/**
- * Mood routes - all protected
- */
 const express = require('express');
 const moodController = require('../controllers/moodController');
 const { protect } = require('../middleware/auth');

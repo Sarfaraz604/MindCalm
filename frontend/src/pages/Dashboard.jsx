@@ -27,7 +27,6 @@ const MOOD_COLORS = {
   great: '#14b8a6',
 };
 
-/** Animated count-up for stat numbers */
 function AnimatedCount({ value }) {
   const [display, setDisplay] = useState(0);
   useEffect(() => {
@@ -102,7 +101,6 @@ export function Dashboard() {
   };
   const hasData = distribution.length > 0;
 
-  // Build sleep vs mood chart data (last 14 days with sleep data)
   const sleepMoodData = dailyTrend
     .slice(-14)
     .map((day) => ({
@@ -116,7 +114,6 @@ export function Dashboard() {
 
   return (
     <div className="space-y-8">
-      {/* Header + Export */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold text-slate-800">Dashboard</h1>
@@ -136,7 +133,6 @@ export function Dashboard() {
         )}
       </div>
 
-      {/* Stat cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="bg-white rounded-xl border border-slate-200 p-4">
           <p className="text-sm text-slate-500">Current streak</p>
@@ -180,7 +176,6 @@ export function Dashboard() {
         </div>
       ) : (
         <>
-          {/* Mood distribution + trend */}
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-white rounded-xl border border-slate-200 p-4">
               <h3 className="font-semibold text-slate-800 mb-4">Mood distribution</h3>
@@ -229,7 +224,6 @@ export function Dashboard() {
             </div>
           </div>
 
-          {/* Sleep vs Mood chart */}
           {hasSleepData && (
             <div className="bg-white rounded-xl border border-slate-200 p-4">
               <h3 className="font-semibold text-slate-800 mb-1">💤 Sleep vs Mood</h3>
@@ -251,7 +245,6 @@ export function Dashboard() {
             </div>
           )}
 
-          {/* Summary row */}
           <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-sm text-slate-600">Average mood score</p>
@@ -270,7 +263,6 @@ export function Dashboard() {
             </Link>
           </div>
 
-          {/* Weekly summary */}
           <div className="bg-white rounded-xl border border-slate-200 p-4">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>

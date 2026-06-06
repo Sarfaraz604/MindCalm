@@ -1,6 +1,3 @@
-/**
- * Auth request validation rules
- */
 const { body, validationResult } = require('express-validator');
 
 const signupRules = [

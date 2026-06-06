@@ -1,6 +1,3 @@
-/**
- * Chat routes - AI companion (all protected)
- */
 const express = require('express');
 const chatController = require('../controllers/chatController');
 const { protect } = require('../middleware/auth');

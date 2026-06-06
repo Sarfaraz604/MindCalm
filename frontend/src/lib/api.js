@@ -1,6 +1,3 @@
-/**
- * API client with auth interceptors
- */
 import axios from 'axios';
 
 const API_BASE = '/api/v1';
@@ -33,7 +30,6 @@ api.interceptors.response.use(
   }
 );
 
-// Auth
 export const authApi = {
   signup: (payload) => api.post('/auth/signup', payload, { skipAuthRedirect: true }),
   login: (payload) => api.post('/auth/login', payload, { skipAuthRedirect: true }),
@@ -41,7 +37,6 @@ export const authApi = {
   me: () => api.get('/auth/me', { skipAuthRedirect: true }),
 };
 
-// Mood
 export const moodApi = {
   create: (payload) => api.post('/mood', payload),
   list: (params) => api.get('/mood', { params }),
@@ -51,7 +46,6 @@ export const moodApi = {
   delete: (id) => api.delete(`/mood/${id}`),
 };
 
-// Chat
 export const chatApi = {
   sendMessage: (payload) => api.post('/chat/message', payload),
   list: (params) => api.get('/chat', { params }),

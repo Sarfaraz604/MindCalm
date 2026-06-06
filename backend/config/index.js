@@ -1,7 +1,3 @@
-/**
- * Central configuration export
- * Validates required env vars on startup
- */
 const sessionSecret = process.env.SESSION_SECRET || process.env.JWT_SECRET;
 const requiredEnvVars = [
   ['MONGODB_URI', process.env.MONGODB_URI],

@@ -77,7 +77,6 @@ backend/
 
 ```bash
 cp .env.example .env
-# Edit .env with your MONGODB_URI, SESSION_SECRET, etc.
 
 npm install
 npm run dev
