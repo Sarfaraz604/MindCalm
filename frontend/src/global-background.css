@@ -1,0 +1,25 @@
+* {
+  background-image: url('./assets/breathing-landscape.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+body * {
+  background-image: none;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: #0f172a;
+}
+
+#root > * {
+  background-color: transparent;
+}
