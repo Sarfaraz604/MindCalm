@@ -1,6 +1,6 @@
 # MindEase
 
-AI-powered mental wellness platform. MERN stack with Passport/session auth, mood tracking, richer analytics, and an AI chatbot companion.
+AI-powered mental wellness platform. MERN stack with JWT auth, mood tracking, richer analytics, and an AI chatbot companion.
 
 ## Quick start
 
